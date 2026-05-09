@@ -23,9 +23,12 @@ const quickFacts = [
 ];
 
 const timeline = [
-  ["XI–XII əsr", "Tayfanın Anadoluya köçü"],
-  ["XIII əsr", "Monqol hücumları, Şama köç"],
-  ["XIV əsr sonu", "Teymur kəndi Azərbaycana köçürür"],
+  ["XI–XII əsr", "Türk-səlcuq tayfalarının Anadoluya köçü"],
+  ["XIII əsr", "Suriyada Şam türkmənləri topluluğu formalaşır"],
+  ["XIV əsr sonu", "Əmir Teymur Suriya və Anadoludan türk boylarını Azərbaycana köçürür"],
+  ["1402", "Ankara döyüşündən sonra Teymur 30.000 türkmən əsirini Ərdəbil şeyxinə bağışlayır"],
+  ["XV–XVI əsr", "Şamlılar Səfəvi dövlətinin qızılbaş qüvvələrinin əsas boylarından birinə çevrilir"],
+  ["1576", "İsgəndər Münşinin sənədlərində Şamlı (Samlu) birinci sıralı Türk aşirəti kimi qeydə alınır"],
   ["XV–XIX əsr", "Ərəş qəzasında mövcudluq"],
   ["1930", "Qutqaşın rayonuna qatılır"],
   ["1990", "Rayon adı Qəbələyə dəyişir"],
@@ -36,6 +39,30 @@ const geoFacts = [
   ["Uzunluq", "47°42′ Ş"],
   ["Dəniz sev. hündürlük", "≈ 680 m"],
   ["Yaxın şəhər", "Qəbələ (≈25 km)"],
+];
+
+const worldShamliLocations = [
+  ["Azərbaycan", "Qəbələ rayonu — Şamlı kəndi"],
+  ["Azərbaycan", "Zəngilan rayonu — Şamlı kəndi"],
+  ["Azərbaycan", "Kəlbəcər rayonu — Hacı Şamlı kəndi"],
+  ["Azərbaycan", "Şamaxı rayonu — Mirşamlı kəndi"],
+  ["Türkiyə", "Balıkəsir vilayəti — Şamlı kəndi"],
+  ["Türkiyə", "Dənizli vilayəti — Aşağışamlı, Yuxarışamlı"],
+  ["Türkiyə", "Qaraman vilayəti, Bəyşehir — Şamlı kəndi"],
+  ["İran", "Xorasan ostanı — Dovlət Şamlu şəhəri"],
+  ["Suriya", "Muhafazat Hələb — Bi'r aş Şamlı şəhəri"],
+  ["İraq", "Muhafazat al Basrah — Şamlı şəhəri"],
+  ["Hindistan", "Uttar Pradeş, Muzaffarnaqar — Şamlı şəhəri"],
+  ["Türkmənistan", "Şamlı kəndi"],
+  ["Nigeriya", "Şamlı kəndi"],
+  ["Tailand", "Şimal bölgəsi — Şamlı kəndi"],
+];
+
+const safaviData = [
+  ["1576", "İsgəndər Münşi siyahısında Şamlı (Samlu) birinci sırada"],
+  ["1628", "Eyni müəllifin siyahısında: Şamlu, Ustaoğlu, Dulkadir..."],
+  ["Şah Abbas dövrü", "Şamlılar bütün qızılbaş boylarını keçərək birinci sıraya yüksəlir"],
+  ["Qızılbaş ordusu", "Təkəlü, Şamlu, Ustaclu, Rumlu boyları ilk Səfəvi qüvvəsini təşkil edir"],
 ];
 
 const folkCards = [
@@ -91,7 +118,7 @@ const persons = [
     monogram: "Ş",
     name: "Şamlı ağsaqqalları",
     role: "Şifahi tarix qoruyucuları",
-    desc: "Kəndin tarixi şifahi yolla nəsildən-nəslə ötürülmüşdür. Ağsaqqallar tayfanın Şamdan köçünü, Ərəş düzündə ilk illəri xatırlayan canlı yaddaş rolunu oynamışlar.",
+    desc: "Kəndin tarixi şifahi yolla nəsildən-nəslə ötürülmüşdür. Ağsaqqallar tayfanın Şamdan köçünü, Ərəş düzündə ilk illəri xatırlayan canlı yaddaş rolunu oynamışlar. Onların söylədiklərinə görə kənddə ilk dövrlərdə cəmi üç-dörd ailə yaşayırmış.",
   },
   {
     monogram: "M",
@@ -170,7 +197,7 @@ function SidebarBox({ title, children }: { title: string; children: React.ReactN
 function FactRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between text-[0.78rem] py-1.5 border-b border-dotted border-[#c8b89a] last:border-0 text-[#3d2e18]">
-      <span className="text-[#7a6448]">{label}</span>
+      <span className="text-[#7a6448] shrink-0 pr-2">{label}</span>
       <span className="font-semibold text-right">{value}</span>
     </div>
   );
@@ -226,6 +253,8 @@ export default function Home() {
           {[
             ["#tarix", "Tarix"],
             ["#tayfa", "Şamlı tayfası"],
+            ["#safavi", "Səfəvi dövrü"],
+            ["#yayilma", "Dünya üzrə"],
             ["#cografiya", "Coğrafiya"],
             ["#sexsiyyetler", "Şəxsiyyətlər"],
             ["#folklor", "Folklor"],
@@ -255,10 +284,10 @@ export default function Home() {
             Ərəş düzündə köklər salmış bu kənd, adını Şamdan — Suriyadan — gəlmiş türk tayfasından alır.
           </p>
           <p className="text-[0.82rem] text-[#6b5535] leading-[1.65]">
-            Monqol hücumları zamanı Türkiyəyə, oradan Şama gedən türk-səlcuq tayfaları Topal Teymur tərəfindən Azərbaycana köçürülmüş və Ərəş düzündə məskən salmışdır.
+            Monqol hücumları zamanı Türkiyəyə, oradan Şama gedən türk-səlcuq tayfaları Topal Teymur tərəfindən Azərbaycana köçürülmüş və Ərəş düzündə məskən salmışdır. Kəndin adı haqqında elmi araşdırma Dr. Eldəniz Abbаslının 2007-ci il məqaləsindən məlumdur.
           </p>
           <div className="text-[0.65rem] tracking-widest uppercase text-[#7a6448] mt-4 pt-3 border-t border-[#c8b89a]">
-            Mənbə: Azərbaycan Toponimlərinin Ensiklopedik Lüğəti (2007)
+            Mənbə: Trakya Üniversiteti Sosyal Bilimler Dergisi, 2007 · Azərbaycan Toponimlərinin Ensiklopedik Lüğəti (2007)
           </div>
         </Reveal>
 
@@ -280,7 +309,7 @@ export default function Home() {
             Qutqaşın rayonundan Qəbələyə
           </h2>
           <p className="text-[0.82rem] text-[#6b5535] leading-[1.65]">
-            1930-cu ilə qədər Gəncə Quberniyasının Ərəş qəzasına daxil olan kənd, Qutqaşın (Qəbələ) rayonu yaradılarkən bu rayonun tərkibinə daxil edilmişdir.
+            1930-cu ilə qədər Gəncə Quberniyasının Ərəş qəzasına daxil olan kənd, Qutqaşın (Qəbələ) rayonu yaradılarkən bu rayonun tərkibinə daxil edilmişdir. Şirvanşahlar dövründə Qəbələ Şirvan vilayətinin tərkibinə daxil olduğundan Şamlı tayfasının bu ərazidə mövcudluğu haqqında Abbasqulu ağa Bakıxanovun «Gülüstani-İrəm» əsərində də məlumat vardır.
           </p>
         </Reveal>
 
@@ -311,10 +340,10 @@ export default function Home() {
                 Şamlı tayfası: Şamdan Ərəşə uzanan yol
               </h2>
               {[
-                "Şamlı tayfasının tarixi Monqol istilasının doğurduğu böyük köç dalğasına gedib çıxır. XI–XII əsrlərdə Orta Asiyadan hərəkət edən türk-səlcuq tayfaları Anadoluda məskunlaşmış, lakin Monqol hücumları onları yenidən yollara salmışdır. Bu tayfaların bir qismi Suriyaya — Şama — doğru üz tutmuş, orada əsrlər boyu yaşamışdır.",
-                "Tayfanın Azərbaycana köçü Əmir Teymurun yürüşləri ilə bağlıdır. XIV əsrin sonlarında Suriyaya hücum edən Teymur bu türk tayfalarını məcburi surətdə Azərbaycana köçürmüş, onlar isə Ərəş düzündə yurd salmışlar. Öz yaşayış yerlərinə yeni yurdda Şam xatirəsini — Şamlı adını — vermişlər.",
-                "Bu ad sadə bir yer adı deyil: o, bir xalqın harada başladığının, nə itirdiyinin, nəyi gözündə canlandıraraq yeni bir yerdə necə kök saldığının yığcam ifadəsidir.",
-                "Kəndin adı ilk dəfə Gəncə Quberniyasının Ərəş qəzasına aid sənədlərdə çıxır. 1930-cu ilə qədər bu inzibati quruluş daxilində qalan Şamlı, Sovet dönəmindən etibarən Qutqaşın — sonradan Qəbələ — rayonunun bir hissəsinə çevrilmişdir.",
+                "Şamlı tayfasının tarixi Monqol istilasının doğurduğu böyük köç dalğasına gedib çıxır. XI–XII əsrlərdə Orta Asiyadan hərəkət edən türk-səlcuq tayfaları Anadoluda məskunlaşmış, lakin Monqol hücumları onları yenidən yollara salmışdır. Bu tayfaların bir qismi Suriyaya — Şama — doğru üz tutmuş, orada əsrlər boyu yaşamışdır. M. H. Vəliyevin (Baharlı) «Azərbaycan» əsərindəki səlcuq tayfaları siyahısında Şamlı Ayrum, Bəydili, İnallı, Təklə, Qaramanlı, Əhmədli ilə birlikdə xatırlanır.",
+                "Tayfanın Azərbaycana köçü Əmir Teymurun yürüşləri ilə bağlıdır. XIV əsrin sonlarında Suriyaya hücum edən Teymur bu türk tayfalarını məcburi surətdə Azərbaycana köçürmüş, onlar isə Ərəş düzündə yurd salmışlar. Cavad Heyətin araşdırmasında bu köçün tərkibinə Şamlı boyunun yanında Musullu, Rumlu, Qaçar, Avşar, Zülqadir, Kovanlu, Kozanlu, Təkəlu, Baharlu, Varsaqlu, Bəydili boyları da daxil olmuşdur.",
+                "Tayfanın adının mənşəyi sadədir: «Şamlı» — «Şam» (Suriya/Dəməşq) toponiminə türkcə -lı şəkilçisinin artırılmasından yaranmışdır, mənası «Şamdan gəlmiş», «Şama mənsub olan»dır. Bu adın Azərbaycandakı Qəbələ, Zəngilan, Kəlbəcər, Şamaxı rayonlarındakı kəndlərə, eləcə də Türkiyə, İran, İraq, Hindistan, Türkmənistan, Nigeriya və Tailanddakı yaşayış məskənlərinə verildiyi müəyyən edilmişdir.",
+                "Kəndin adı bəzən «Şamılı» kimi səhv yazılır. Lakin rəsmi sənədlərdə — o cümlədən Azərbaycan Respublikasının müvafiq qanununda — kəndin adı «Şamlı» olaraq qeydə alınmışdır. Bu faktı Dr. Eldəniz Abbаslının Trakya Universitetinin Sosial Elmlər Dərgisində 2007-ci ildə dərc olunan elmi məqaləsi də təsdiqləyir.",
               ].map((p, i) => (
                 <p key={i} className="text-[0.92rem] leading-[1.8] text-[#3d2e18] mb-4">{p}</p>
               ))}
@@ -322,7 +351,7 @@ export default function Home() {
                 «Topal Teymurun köçürmə siyasəti nəticəsində Şamlı tayfası Suriyadan Azərbaycana gətirilmiş, burada öz yurdunu yenidən qurmuşdur.»
               </PullQuote>
               <p className="text-[0.92rem] leading-[1.8] text-[#3d2e18]">
-                Bu gün kənddə əhalinin böyük əksəriyyəti tarixi olaraq Şamlı tayfasına bağlı ailələrdən ibarətdir. Soyad ənənəsi, ağsaqqallar arasında nəql edilən şifahi tarix tayfanın bu torpaqda əriməyərək qaldığının göstəricisidir.
+                Bu gün kənddə əhalinin böyük əksəriyyəti tarixi olaraq Şamlı tayfasına bağlı ailələrdən ibarətdir. Soyad ənənəsi, ağsaqqallar arasında nəql edilən şifahi tarix tayfanın bu torpaqda əriməyərək qaldığının göstəricisidir. Yaşlıların söylədiklərinə görə kənddə ilk dövrlərdə cəmi üç-dörd ailə yaşayırmış — Balıkəsirdəki (Türkiyə) Şamlı kəndi ilə eyni model: az sayda ailə, lakin güclü tayfa şüuru.
               </p>
             </div>
 
@@ -333,9 +362,111 @@ export default function Home() {
               </SidebarBox>
               <SidebarBox title="Adın mənası">
                 <p className="text-[0.78rem] text-[#3d2e18] leading-[1.7]">
-                  <strong>Şamlı</strong> — «Şam» (Suriya/Dəməşq) toponiminə Türkcə <em>-lı</em> şəkilçisinin artırılmasından yaranmışdır. Mənası: «Şamdan gəlmiş», «Şama mənsub olan».
+                  <strong>Şamlı</strong> — «Şam» (Suriya/Dəməşq) toponiminə Türkcə <em>-lı</em> şəkilçisinin artırılmasından yaranmışdır. Mənası: «Şamdan gəlmiş», «Şama mənsub olan». Farsca tarixi mənbələrdə bu tayfa <em>Ətrak-i Şam</em> və ya <em>Türkman-i Şam</em> adlandırılmışdır.
                 </p>
               </SidebarBox>
+              <SidebarBox title="Elmi mənbə">
+                <p className="text-[0.78rem] text-[#3d2e18] leading-[1.7]">
+                  Dr. Eldəniz Abbаslı. «"Şamlı" adı haqqında». <em>Trakya Üniversiteti Sosyal Bilimler Dergisi</em>, Haziran 2007, Cilt 9, Sayı 1, s. 142–152.
+                </p>
+              </SidebarBox>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ── SƏFƏVİ DÖVRÜ ────────────────────────────────────── */}
+      <section className="max-w-5xl mx-auto px-6 py-12 border-b border-[#c8b89a]" id="safavi">
+        <SectionLabel left="Siyasi tarix" right="Səfəvi dövrü · Qızılbaş rolu" />
+        <Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-12 items-start">
+            <div>
+              <h2 className="font-display font-bold text-[clamp(1.2rem,2.5vw,1.6rem)] leading-snug text-[#1a1208] mb-5">
+                Şamlı tayfası Səfəvi dövlətinin qurulmasında
+              </h2>
+              {[
+                "Şamlı (Şamlu) tayfası yalnız bir kəndin adında yaşamır — bu tayfa Azərbaycan tarixinin ən əhəmiyyətli dövlət qurumlarından birinin — Səfəvi imperatorluğunun — yaradılmasında birinci dərəcəli rol oynamışdır. Professor Faruq Sümər «Oğuzlar» adlı fundamental əsərində Şimali Suriya türkmənlərinin Səfəvi dövlətinin yaradılmasında Şamlı (Şamlu) adı altında iştirak etdiklərini qeyd edir.",
+                "1576-cı ildə İsgəndər Münşi tərəfindən hazırlanmış rəsmi buyruqlarda türk əsilli Qızılbaş aşirətlər sıralanarkən Şamlı (Samlu) birinci yerdə qeyd olunur. 1628-ci ildə eyni müəllifin tərtib etdiyi sonrakı siyahıda da Şamlu öndə gəlir. Şah Abbas dövründə isə Şamlılar bütün digər qızılbaş boylarını keçərək birinci sıraya yüksəlmişdi.",
+                "Şamlı boyunun özü isə daxili qollara bölünürdü: Bəğdili, İnallu (sonradan İnanlu) və Harbəndəlu (Hudabəndəlu) obaları əsas qollar idi. Qızılbaş ordusunun ilk formalaşmasında Təkəlü, Şamlu, Ustaclu və Rumlu boyları birlikdə iştirak etmişdir.",
+                "1402-ci il Ankara döyüşündə Yıldırım Bəyazidi məğlub edən Teymur geri dönərkən özüylə götürdüyü otuz min türkmən əsirini Ərdəbil şeyxi Xoca Əliyə hədiyyə etmişdi. Bu əsirlərin böyük əksəriyyəti Təkəlü və Qaramanlılardan ibarət idi. Onlar Ərdəbilə yerləşdirilərək Səfəviyyə təriqətinin mürid ordusuna çevrildi — bu isə Səfəvi dövlətinin sonrakı hərbi gücünün əsasını qoydu.",
+              ].map((p, i) => (
+                <p key={i} className="text-[0.92rem] leading-[1.8] text-[#3d2e18] mb-4">{p}</p>
+              ))}
+              <PullQuote>
+                «Şah Abbas dövründə Şamlular, digər bütün qızılbaş boylarını keçərək birinci sırada yer almışdır.» — Prof. Faruq Sümər
+              </PullQuote>
+            </div>
+            <div className="space-y-4">
+              <SidebarBox title="Səfəvi sənədlərindəki Şamlı">
+                {safaviData.map(([d, e]) => <FactRow key={d} label={d} value={e} />)}
+              </SidebarBox>
+              <SidebarBox title="Şamlı boyunun qolları">
+                <p className="text-[0.78rem] text-[#3d2e18] leading-[1.7] mb-2">
+                  Tarixi sənədlərə görə Şamlı (Şamlu) boyu aşağıdakı əsas obalara bölünürdü:
+                </p>
+                {[["Bəğdili", "Əsas ob"], ["İnallu (İnanlu)", "Əsas ob"], ["Harbəndəlu", "Əsas ob"], ["Abdili", "Alt qol"], ["Arabgirli", "Alt qol"], ["Nikaz", "Alt qol"]].map(([l, v]) => (
+                  <FactRow key={l} label={l} value={v} />
+                ))}
+              </SidebarBox>
+              <SidebarBox title="Bakıxanovun şəhadəti">
+                <p className="text-[0.78rem] text-[#3d2e18] leading-[1.7]">
+                  Abbasqulu ağa Bakıxanov «Gülüstani-İrəm» əsərində yazır: «Sultan Məhəmməd Xudabəndə taxta oturdu. ...Şamlı və sair tayfaların əmirlərindən bir neçəsinə Şirvanda torpaq verildi». Eyni əsərdə: «Şirvanda Qaramanlı, Təkəli, Şamlı... və sair bir çox tayfalar vardır».
+                </p>
+              </SidebarBox>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ── DÜNYA ÜZRƏ ŞAMLI ────────────────────────────────── */}
+      <section className="max-w-5xl mx-auto px-6 py-12 border-b border-[#c8b89a]" id="yayilma">
+        <SectionLabel left="Yayılma coğrafiyası" right="Dünya üzrə Şamlı məskənləri" />
+        <Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-12 items-start">
+            <div>
+              <h2 className="font-display font-bold text-[clamp(1.2rem,2.5vw,1.6rem)] leading-snug text-[#1a1208] mb-5">
+                «Şamlı» adının dünya coğrafiyasındakı izi
+              </h2>
+              <p className="text-[0.92rem] leading-[1.8] text-[#3d2e18] mb-4">
+                «Falling Rain Genomics, Inc» təşkilatının siyahısına görə dünyada adının kökü «Şam» sözü ilə başlayan təxminən 200-ə yaxın yaşayış məskəni mövcuddur. Bu siyahıda Qəbələ rayonundakı Şamlı kəndinin də adı vardır. Dr. Abbаslının araşdırmasına görə bu faktın özü həmin məskənlərin eyni yerdən — Suriyanın Şam şəhərindən — gəlmiş insanlar tərəfindən qurulduğunun sübutudur.
+              </p>
+              <p className="text-[0.92rem] leading-[1.8] text-[#3d2e18] mb-4">
+                Türkiyənin Balıkəsir vilayətindəki Şamlı kəndinin timsalı diqqətçəkicidir: dörd ailənin Suriyadan gələrək məskunlaşdıqları ərazini öz tayfa adlarıyla adlandırmaları ilə bu kənd yaranmışdır — Qəbələdəki Şamlı kəndinin yaranış modeliylə tam üst-üstə düşür.
+              </p>
+              <p className="text-[0.92rem] leading-[1.8] text-[#3d2e18] mb-6">
+                Bəzi məskənlərdə ad formaları fərqlidir: Şami, Şamlıq, Şamlo, Şamlau, Şamlar, Şamlıoğlu, Şamlıcı, Şamlı Dheri — lakin hamısının Şam şəhəri ilə, oradan gəlmiş Şamlı türk tayfası ilə əlaqəsi şübhəsizdir.
+              </p>
+              <div className="border border-[#c8b89a] overflow-hidden">
+                <div className="bg-[#ddd0b5] px-4 py-2 text-[0.68rem] tracking-widest uppercase text-[#7a6448] font-semibold">
+                  Dünya üzrə Şamlı adlı məskənlər (seçmə)
+                </div>
+                <div className="divide-y divide-[#c8b89a]">
+                  {worldShamliLocations.map(([country, place]) => (
+                    <div key={place} className="flex items-baseline gap-3 px-4 py-2 text-[0.78rem] hover:bg-[#ede5d0] transition-colors">
+                      <span className="text-[#7a6448] w-24 shrink-0">{country}</span>
+                      <span className="text-[#3d2e18]">{place}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="space-y-4">
+              <SidebarBox title="Türkiyədəki Şamlı tayfası">
+                <p className="text-[0.78rem] text-[#3d2e18] leading-[1.7] mb-3">
+                  Adnan Menderes Qayanın «Afşar Türkmənləri» (2004) kitabına görə Şamlı Avşarları Quzey Suriya — Hələb Avşarlarından gəlir. 16-cı əsrdə Qaraman əyalətindəki Atçəkən oymaqları arasında, Tarsus yöresindəki Qutlu Hanlı tayfasına bağlı Şamlular da qeydə alınmışdır.
+                </p>
+                <p className="text-[0.78rem] text-[#3d2e18] leading-[1.7]">
+                  Şamlıların yayıldığı Türkiyə bölgələri: Alanya, Anamur, Aydın, Bəyşəhir, Dənizli, Eğridir, Gülnar, Karaman, Kıbrıs, Kütahya, Manavqat, Manisa, Rakka, Tarsus, Yalvaç və digərləri.
+                </p>
+              </SidebarBox>
+              <SidebarBox title="Şamlı Türkmənlər haqqında">
+                <p className="text-[0.78rem] text-[#3d2e18] leading-[1.7]">
+                  XIII əsrdə Suriyada qələbəlik bir türkmən toplumu yaşayırdı. Bu topluluğun böyük bir hissəsi yayda Sivasın cənub bölgələrinə və Uzun Yaylaya (Türkiyə) gedirdi. Osmanlı rəsmi sənədlərində onlar «Hələb Türkmənləri» adlandırılırdı — əsas oymaqlar: Avşar (Afşar), Bəydili, İnallu, Harbəndəlu, Bayat.
+                </p>
+              </SidebarBox>
+              <PullQuote>
+                «Şamlı (Şamlu) adı ilə bağlı bütün yaşayış məskənlərinin sakinləri arasında birbaşa bağlılıq, tayfa qohumluğu mövcuddur.» — Dr. E. Abbаslı
+              </PullQuote>
             </div>
           </div>
         </Reveal>
@@ -491,7 +622,10 @@ export default function Home() {
         <div>Qəbələ rayonu, Azərbaycan Respublikası</div>
         <div>Tarixi məlumat saytı · Rəsmi idarə saytı deyil</div>
         <div className="mt-3 text-[0.62rem]">
-          Mənbələr: Azərbaycan Toponimlərinin Ensiklopedik Lüğəti (2007) · Vikipediya · Əhali siyahıyaalınması (2009) · Ərəş qəzası tarixi arxivi
+          Mənbələr: Dr. Eldəniz Abbаslı, «"Şamlı" adı haqqında», Trakya Üniversiteti Sosyal Bilimler Dergisi, 2007 ·
+          M. H. Vəliyev (Baharlı), «Azərbaycan» · A. M. Qaya, «Afşar Türkmənləri», 2004 ·
+          Prof. Faruq Sümər, «Oğuzlar» · Abbasqulu ağa Bakıxanov, «Gülüstani-İrəm» ·
+          Azərbaycan Toponimlərinin Ensiklopedik Lüğəti (2007) · Əhali siyahıyaalınması (2009) · Ərəş qəzası tarixi arxivi
         </div>
       </footer>
     </div>
